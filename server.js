@@ -108,13 +108,16 @@ app.use(express.urlencoded({ extended: false, limit: "200kb" }));
 app.use((req, res, next) => {
   res.setHeader("X-Frame-Options", "DENY");
   res.setHeader("X-Content-Type-Options", "nosniff");
-  res.setHeader("Referrer-Policy", "no-referrer");
+  res.setHeader("Referrer-Policy", "same-origin");
   res.setHeader("Content-Security-Policy", "default-src 'self'; style-src 'self' 'unsafe-inline'; img-src https: data:; form-action 'self'; frame-ancestors 'none'");
   next();
 });
 // Forms may only be posted from this site (blocks cross-site form posts).
 app.use((req, res, next) => {
   if (req.method !== "POST") return next();
+  // Browsers say whether a request came from this site. Same-origin forms are always fine.
+  const sfs = req.headers["sec-fetch-site"];
+  if (sfs === "same-origin" || sfs === "none") return next();
   // Behind Render's proxy the public host is in x-forwarded-host; fall back to host.
   const siteHost = String(req.headers["x-forwarded-host"] || req.headers.host || "").split(",")[0].trim();
   const origin = req.headers.origin;
