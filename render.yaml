@@ -1,0 +1,24 @@
+# Render Blueprint for the hub (FREE web service). Put in the ROOT of the hub repo.
+services:
+  - type: web
+    name: push-hub
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_VERSION
+        value: "20"
+      - key: ADMIN_USERNAME
+        sync: false
+      - key: ADMIN_PASSWORD_HASH
+        sync: false
+      - key: SESSION_SECRET
+        sync: false
+      - key: HUB_ENCRYPTION_KEY
+        sync: false
+      - key: HUB_DATABASE_URL
+        sync: false
+      - key: HUB_SERVICE_ACCOUNT_JSON
+        sync: false

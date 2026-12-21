@@ -1,0 +1,13 @@
+{
+  "name": "push-hub",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Admin hub: send FCM push to topics of many apps, each in its own Firebase project.",
+  "main": "server.js",
+  "scripts": { "start": "node server.js", "make-password": "node tools/make-password.js" },
+  "engines": { "node": ">=18" },
+  "dependencies": {
+    "express": "^5.0.1",
+    "firebase-admin": "^12.0.0"
+  }
+}
